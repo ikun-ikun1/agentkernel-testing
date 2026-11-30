@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Tool caches (make check 不应脏化仓库)
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+check.log
+.coverage
+coverage.xml
+htmlcov/
+
+# 数据（本地生成，不入库）
+data/
+backups/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# 系统
+.DS_Store
