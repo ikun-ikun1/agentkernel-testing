@@ -2,7 +2,7 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/)；格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
-## [0.6.0] - 2026-12-01
+## 0.6.0 - 2026-12-01
 
 ### Changed
 
@@ -27,7 +27,7 @@
 - 用例总数 **244**（无 DSN 226 passed / 18 skipped；有 DSN 243 passed / 1 skipped）。
 - 修掉一条脆弱断言：`test_migration_heads_from_repo` 不再写死具体 revision，改为断言「仓库只有一个 head」。
 
-## [0.5.0] - 2026-10-31
+## 0.5.0 - 2026-10-31
 
 ### Added
 
@@ -44,7 +44,7 @@
 
 - 227 tests；新增 20 条审批/写工具/幂等/审计用例 + 4 条 runner 纯函数测试。
 
-## [0.4.0] - 2026-10-30
+## 0.4.0 - 2026-10-30
 
 ### Breaking
 
@@ -55,7 +55,7 @@
 
 - 全仓内部引用已清零旧路径；兼容测试改为断言旧路径必须 ImportError、canonical 路径可用。
 
-## [0.3.1] - 2026-10-30
+## 0.3.1 - 2026-10-30
 
 ### Deprecated
 
@@ -70,7 +70,7 @@
 
 - 203 个测试；CI `202 passed / 1 deselected(live) / 0 skipped`；覆盖率 84%+。
 
-## [0.3.0] - 2026-10-30
+## 0.3.0 - 2026-10-30
 
 ### Changed
 
@@ -83,7 +83,7 @@
 
 - 192 个测试；CI `191 passed / 1 deselected(live) / 0 skipped`；覆盖率 84.4%（门槛 80%）。
 
-## [0.2.0] - 2026-10-30
+## 0.2.0 - 2026-10-30
 
 ### Added
 
@@ -99,7 +99,7 @@
 - 181 个测试；CI `180 passed / 1 deselected(live) / 0 skipped`；覆盖率 83.34%（门槛 80%）。
 - `uv build` 产出 wheel/sdist；在干净 venv 安装 wheel，`agentkernel.__version__ == 0.2.0`，CLI smoke EXIT=0。
 
-## [0.1.0] - 2026-10-30
+## 0.1.0 - 2026-10-30
 
 首个可回滚版本：ReAct Runtime、MCP、MySQL 主存储与观测/安全/运维门禁的第一轮收口。
 
@@ -140,9 +140,3 @@
 - 174 个测试；CI `173 passed / 1 deselected(live) / 0 skipped`；覆盖率 82.89%（门槛 80%）。
 - `make eval`：mock golden set 50/50；live set 20 条数据就绪。
 
-[0.5.0]: https://github.com/ikun-ikun1/AgentKernel/releases/tag/v0.5.0
-[0.4.0]: https://github.com/ikun-ikun1/AgentKernel/releases/tag/v0.4.0
-[0.3.1]: https://github.com/ikun-ikun1/AgentKernel/releases/tag/v0.3.1
-[0.3.0]: https://github.com/ikun-ikun1/AgentKernel/releases/tag/v0.3.0
-[0.2.0]: https://github.com/ikun-ikun1/AgentKernel/releases/tag/v0.2.0
-[0.1.0]: https://github.com/ikun-ikun1/AgentKernel/releases/tag/v0.1.0

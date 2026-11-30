@@ -23,7 +23,7 @@
 | A1 | 项目定位是「个人研究原型（求职作品）」，不对外提供网络服务 | 仓库无 Web/API 层；技术边界文档明确「不做 Web、SSE、多租户、生产部署」（`docs/technical-scope-and-boundary.md:36-44`） | 若改为在线服务：第 3 节威胁模型、4.4 可控制、第 6 节发布形态全部作废重写 |
 | A2 | 使用者只有作者本人（单机单用户），无租户、无 RBAC | `src/agentkernel/__main__.py:117-119` 会话固定 `default`；`migrations/versions/0001_initial.py:22-46` 无 owner 列 | 若他人使用：需要身份、租户隔离、审计不可篡改，属 P0 而非豁免 |
 | A3 | 团队 1 人，无 7×24 on-call；发布频率按里程碑，不按天 | `docs/README.md:65-76` 工作节奏说明 | 若多人协作：需要代码所有者、分支保护、评审轮值 |
-| A4 | 允许使用 GitHub Actions（远端 `git@github.com:ikun-ikun1/AgentKernel.git`，仓库可见性未核验）与本机 pre-commit 钩子 | `git remote -v` 输出 | 若不允许外部 CI：4.1/4.5 的自动化门禁需降级为「本地 make check + 提交前钩子」，并登记豁免 |
+| A4 | 允许使用 GitHub Actions（远端 `git@github.com:ikun-ikun1/agentkernel-testing.git`，仓库可见性未核验）与本机 pre-commit 钩子 | `git remote -v` 输出 | 若不允许外部 CI：4.1/4.5 的自动化门禁需降级为「本地 make check + 提交前钩子」，并登记豁免 |
 | A5 | 模型月度预算 ≤ $5；live eval 每周 ≤ 1 次、单次 ≤ 20 次调用 | usage 已读取（`src/agentkernel/adapters/llm/openai_compatible.py`），按个人项目经验设定预算 | 预算更小时：live eval 降为每月 1 次，SLO-S2 窗口改为 4 周 |
 | A6 | 数据仅为本人文档与对话，不含第三方个人数据、支付/医疗等受监管数据 | `docs/technical-scope-and-boundary.md:143-171` 安全边界自述 | 若接入他人文档：需重做数据分级、保留期、删除路径（第 5 节） |
 | A7 | 运行时统一 Python 3.11.x（`pyproject.toml:10` 声明 >=3.11，但本机同时存在 3.14.4） | `.venv/bin/python -V` → 3.11.15；`python3 -V` → 3.14.4；仓库里同时有 `cpython-311` 与 `cpython-314` 缓存 | 若允许 3.12+：需声明版本矩阵并在 CI 跑双版本 |

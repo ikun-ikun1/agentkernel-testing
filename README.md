@@ -1,8 +1,10 @@
 # AgentKernel
 
 > 一个不依赖 Agent 框架、参考公开实现自行实现 ReAct Runtime、Tool Calling、MCP 协议与持久化检索的 **Python CLI 研究原型**；按生产标准建设（门禁、可观测、可回滚、安全边界），但不发布为在线服务。
+>
+> **主线是测试验证**：244 条用例、覆盖率 84.8%、CI 0-skip；风险矩阵与数据代表性矩阵见 [docs/test-strategy.md](docs/test-strategy.md)。
 
-[![CI](https://github.com/ikun-ikun1/AgentKernel/actions/workflows/ci.yml/badge.svg)](https://github.com/ikun-ikun1/AgentKernel/actions/workflows/ci.yml)
+[![CI](https://github.com/ikun-ikun1/agentkernel-testing/actions/workflows/ci.yml/badge.svg)](https://github.com/ikun-ikun1/agentkernel-testing/actions/workflows/ci.yml)
 [项目状态](docs/status.md) · [生产问题](docs/production-problems.md) · [生产标准](docs/production-standard.md) · [差距分析](docs/production-standard-gap.md) · [架构 ADR](docs/Addendum/adr-003-production-architecture.md) · [Runbook](docs/runbook.md) · [变更记录](CHANGELOG.md) · [架构图](docs/architecture.png)
 
 ## 现状（2026-10-31）

@@ -12,7 +12,7 @@
 | 测试 | **244 个测试**（34 个测试文件）；无 MySQL DSN `226 passed / 18 skipped`，有 MySQL 8 `243 passed / 1 skipped`（live）；覆盖率 **84.84%**（`--cov-fail-under=80` 门槛）；数据代表性用例见 `tests/test_data_representativeness.py` | `pytest -q`；CI workflow 用 `grep SKIPPED` 强制 0 skip |
 | 评测 | `make eval` → **50/50**（mock）；P0-2 → **首轮 23/24，澄清 1 条歧义任务后 24/24**；成功率 **100%（仅限澄清后任务集）**，工具/参数 100%，p95 **1769.88ms**，成本 **$0.006988** | [eval-live-20261031.md](./reports/eval-live-20261031.md) |
 | 真实模型 | 历史证据：8 次冒烟 + P0-2 24 条任务，成本 **$0.006988**（单次上限 $1）。**Key 由使用者自带**，项目不代持；本地无 Key 时 live 用例按 skip 处理并给出原因 | [eval-live-20261031.md](./reports/eval-live-20261031.md) |
-| CI | GitHub Actions 4 个 job：`test`（MySQL 8 service）、`eval-minimal`、`security`（gitleaks/semgrep/pip-audit）、`docker` | [CI](https://github.com/ikun-ikun1/AgentKernel/actions/workflows/ci.yml) |
+| CI | GitHub Actions 4 个 job：`test`（MySQL 8 service）、`eval-minimal`、`security`（gitleaks/semgrep/pip-audit）、`docker` | [CI](https://github.com/ikun-ikun1/agentkernel-testing/actions/workflows/ci.yml) |
 | 镜像 | 多阶段、非 root（uid 10001）、310MB、体积门禁 <400MB | `make docker-smoke` |
 | 数据层 | MySQL 8 为事实源；SQLite 仅测试适配器；Alembic 迁移 0001/0002/0003（0003：时间列 `String(64)` → `DATETIME(6)`） | `make check` + `test_migrations.py` |
 | 观测 | JSONL 12 核心 + 条件字段（含审批/幂等审计）、trace/span 树、token/成本、`make report/trace/prune` | [production-standard.md §4.2](./production-standard.md) |
