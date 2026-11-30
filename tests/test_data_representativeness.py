@@ -209,26 +209,27 @@ def test_timestamp_ordering_is_chronological(store):
     _cleanup(sid)
 
 
-def test_mysql_drops_timezone_offset_on_direct_sql_write(store):
-    """特殊例子：MySQL DATETIME 会接受带偏移的字符串并丢弃偏移。
+def test_adapter_writes_utc_naive_timestamps(store):
+    """适配器写入的时间必须是 UTC naive，且与当前时间一致。
 
-    这是 MySQL 的行为，不是本项目能拦住的：`'2026-01-01T00:00:00+08:00'`
-    会被存成 `2026-01-01 00:00:00`（偏移被丢弃，绝对时间差 8 小时）。
-    结论：写入必须走适配器（统一 UTC naive），不要用裸 SQL 写时间列。
-    本用例把该行为钉住，避免有人误以为数据库会帮忙换算。
+    这里**不断言**「裸 SQL 写入带时区偏移时数据库会怎么解释」——那是 MySQL 与驱动
+    组合的隐式行为，不同版本可能换算成 UTC 也可能截断，不适合作为跨环境断言。
+    本用例只钉住我们真正能控制的东西：应用层（适配器）写入的时间值。
     """
-    sid = "dr-tz-reject"
-    _cleanup(sid)
-    store.create_session(sid, "时区拒绝")
+    from datetime import UTC, datetime, timedelta
 
-    _exec(
-        "INSERT INTO messages (session_id, role, content, created_at) "
-        "VALUES (:s, 'user', 'x', :ts)",
-        s=sid,
-        ts="2026-01-01T00:00:00+08:00",
-    )
-    (stored,) = _exec("SELECT created_at FROM messages WHERE session_id = :s", s=sid)[0]
-    assert stored.hour == 0 and stored.minute == 0, f"MySQL 没有按预期丢弃偏移：{stored}"
+    sid = "dr-utc-write"
+    _cleanup(sid)
+    store.create_session(sid, "UTC 写入")
+
+    before = datetime.now(UTC).replace(tzinfo=None) - timedelta(seconds=2)
+    store.append_message(sid, "user", "utc")
+    after = datetime.now(UTC).replace(tzinfo=None) + timedelta(seconds=2)
+
+    (created,) = _exec("SELECT created_at FROM messages WHERE session_id = :s", s=sid)[0]
+    assert isinstance(created, datetime), f"列类型不是 DATETIME：{type(created)}"
+    assert created.tzinfo is None, f"应存 UTC naive，读回却带时区：{created!r}"
+    assert before <= created <= after, f"写入时间不是当前 UTC：{created} 不在 [{before}, {after}]"
     _cleanup(sid)
 
 

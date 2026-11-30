@@ -87,7 +87,7 @@ CLI ──> Agent(ReAct 循环) ──> LLM 端口（可替换为 fake / 真实 
 | 长度边界 | title 255 / 256、role 32 / 33 | `test_title_255_and_role_32_boundaries` |
 | 空值与不可见字符 | 空串、零宽空格、全角空格、制表符不被 trim | `test_empty_and_invisible_content_preserved` |
 | 时间语义 | `DATETIME(6)` 时序、`updated_at == MAX(created_at)` | `test_timestamp_ordering_is_chronological` |
-| DB 语义 | MySQL 会丢弃直接 SQL 写入的时区偏移（写入必须走适配器） | `test_mysql_drops_timezone_offset_on_direct_sql_write` |
+| 写入语义 | 适配器写入的时间必须是 UTC naive，且与当前时间一致（不依赖数据库对裸 SQL 的隐式解释） | `test_adapter_writes_utc_naive_timestamps` |
 | 有数据迁移 | 先灌 100 行再 downgrade→upgrade，数据不丢 | `test_migration_roundtrip_preserves_existing_rows` |
 | 并发形态 | 4 会话 × 8 线程交错写，不串会话 | `test_multi_session_concurrent_writes_no_crosstalk` |
 | 增量入库 | 真实 SHA-256：同内容不重复 chunk、变更整体替换 | `test_knowledge_incremental_replace_by_real_checksum` |
