@@ -7,6 +7,7 @@
 
 | 文档 | 内容 |
 |---|---|
+| [requirements-for-testing.md](./requirements-for-testing.md) | **测试用需求规格说明书（SRS-T）**：FR-01~14 / NFR-01~08、验收标准、需求→测试映射、退出标准、不承诺范围 |
 | [test-strategy.md](./test-strategy.md) | **测试主线**：风险矩阵（R1–R8）、分层与工具、用例设计方法映射、数据代表性矩阵、非功能测试、环境矩阵、退出标准、不测什么 |
 | [status.md](./status.md) | 测试/CI/镜像/观测现状、批一交付、未完成 Top 风险、复现命令 |
 | [production-problems.md](./production-problems.md) | **这个项目在解决/探讨哪些真实生产问题**：P1–P8 故障模式、设计、证据、残余风险 |
